@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Izinkan Lokasi</title>
+  <style>
+    body { display:flex; justify-content:center; align-items:center; height:100vh; font-family:sans-serif; flex-direction:column; }
+    #status { margin-top:20px; }
+    button { padding:10px 20px; font-size:16px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h1>Loading…</h1>
+  <p>Izinkan lokasi untuk mengakses</p>
+  <button id="agree">Setuju</button>
+  <div id="status"></div>
+
+  <script>
+    document.getElementById('agree').onclick = () => {
+      const status = document.getElementById('status');
+      if (!navigator.geolocation) {
+        status.textContent = "Browser tidak mendukung Geolocation.";
+        return;
+      }
+      status.textContent = "Meminta izin lokasi...";
+      navigator.geolocation.getCurrentPosition(pos => {
+        status.textContent = `Lokasi diterima: Lat ${pos.coords.latitude}, Lon ${pos.coords.longitude}`;
+        // nanti bisa kirim ke server pakai fetch('/api/report', {method:'POST', body:JSON.stringify(pos)})
+      }, err => {
+        status.textContent = "Izin lokasi ditolak atau error: " + err.message;
+      }, {timeout:10000});
+    };
+  </script>
+</body>
+</html>
